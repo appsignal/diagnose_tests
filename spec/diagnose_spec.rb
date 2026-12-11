@@ -513,6 +513,7 @@ RSpec.describe "Running the diagnose command without any arguments" do
         /      env:     #{quoted ENV.fetch("APPSIGNAL_PUSH_API_ENDPOINT", nil)}/,
         /  env: "dev"/,
         /  files_world_accessible: true/,
+        /  filter_attributes: \[\]/,
         /  filter_parameters: \[\]/,
         /  filter_session_data: \[\]/,
         /  ignore_actions: \[\]/,
@@ -532,6 +533,7 @@ RSpec.describe "Running the diagnose command without any arguments" do
         /  push_api_key: #{quoted "test"} \(Loaded from env\)/,
         /  report_oban_errors: "all"/,
         /  request_headers: \["accept", "accept-charset", "accept-encoding", "accept-language", "cache-control", "connection", "content-length", "range"\]/, # rubocop:disable Layout/LineLength
+        /  response_headers: \[\]/,
         /  send_environment_metadata: true/,
         /  send_params: true/,
         /  send_session_data: true \(Loaded from override\)/,
@@ -715,6 +717,7 @@ RSpec.describe "Running the diagnose command without any arguments" do
           "endpoint" => ENV.fetch("APPSIGNAL_PUSH_API_ENDPOINT", nil),
           "env" => "dev",
           "files_world_accessible" => true,
+          "filter_attributes" => [],
           "filter_parameters" => [],
           "filter_session_data" => [],
           "ignore_actions" => [],
@@ -743,6 +746,7 @@ RSpec.describe "Running the diagnose command without any arguments" do
             "content-length",
             "range"
           ],
+          "response_headers" => [],
           "send_environment_metadata" => true,
           "send_params" => true,
           "send_session_data" => true,
@@ -973,6 +977,7 @@ RSpec.describe "Running the diagnose command without any arguments" do
             "endpoint" => "https://push.appsignal.com",
             "env" => "dev",
             "files_world_accessible" => true,
+            "filter_attributes" => [],
             "filter_parameters" => [],
             "filter_session_data" => [],
             "ignore_actions" => [],
@@ -999,6 +1004,7 @@ RSpec.describe "Running the diagnose command without any arguments" do
               "content-length",
               "range"
             ],
+            "response_headers" => [],
             "send_environment_metadata" => true,
             "send_params" => true,
             "transaction_debug_mode" => false
